@@ -1,0 +1,42 @@
+[project]
+name = "arabic-intent-classifier"
+version = "0.1.0"
+description = "Banking intent detection for Modern Standard and dialectal Arabic, with a dialect-transfer evaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "torch>=2.4",
+  "transformers>=4.44",
+  "scikit-learn>=1.10",
+  "pandas>=2.2",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "joblib>=1.4",
+]
+
+[project.scripts]
+arintent = "arintent.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arintent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

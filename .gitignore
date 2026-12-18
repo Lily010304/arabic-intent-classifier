@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Downloaded dataset (CC BY-SA 4.0, SinaLab): fetch with `uv run python scripts/download_data.py`
+data/
+# Trained weights
+models/
+results/train_bert.log

@@ -1,0 +1,4 @@
+epoch 1 validation accuracy 0.8778
+epoch 2 step 1348/1348 loss 0.3880 elapsed 99.1 min
+epoch 2 validation accuracy 0.9249
+CPU only (8 cores), 2 epochs, batch 32, lr 4e-5, seed 13
